@@ -9,13 +9,13 @@
 ## Reporting a vulnerability
 
 Please **do not** open a public issue for security reports.
-Use GitHub's [private vulnerability reporting](https://github.com/yogendra-raj-singh/zoomrec/security/advisories/new)
+Use GitHub's [private vulnerability reporting](https://github.com/yogendra-raj-singh/punchreel/security/advisories/new)
 or contact the maintainer through their GitHub profile. We aim to acknowledge
 reports within 72 hours.
 
 ## Security model
 
-ZoomRec is a fully local desktop application. It does **not** include
+PunchReel is a fully local desktop application. It does **not** include
 telemetry, analytics, auto-update, or any network client code.
 
 | Surface | Implementation |
@@ -25,7 +25,7 @@ telemetry, analytics, auto-update, or any network client code.
 | Content Security Policy | Strict CSP injected at build time (see `vite.config.mjs`): no remote scripts, no inline scripts, `object-src 'none'` |
 | Navigation | Child windows and in-app navigation are denied (`setWindowOpenHandler`, `will-navigate`) |
 | Permissions | Only microphone, camera, and screen capture permissions are granted, and only from the local UI |
-| Filesystem | The main process only writes to the configured save folder (default `Videos/ZoomRec`) and its own temp files |
+| Filesystem | The main process only writes to the configured save folder (default `Videos/PunchReel`) and its own temp files |
 | External tools | ffmpeg is invoked with a fixed argument list; no user-supplied strings are passed into the command line |
 
 ### Known trust boundaries

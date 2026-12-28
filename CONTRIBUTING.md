@@ -1,4 +1,4 @@
-# Contributing to ZoomRec
+# Contributing to PunchReel
 
 Thanks for wanting to help! Issues and pull requests are welcome.
 
@@ -8,8 +8,8 @@ Requirements: **Node.js 20+**, Windows 10/11, and optionally **ffmpeg** on
 `PATH` (or in `~/.local/bin`, or installed via WinGet).
 
 ```bash
-git clone https://github.com/yogendra-raj-singh/zoomrec.git
-cd zoomrec
+git clone https://github.com/yogendra-raj-singh/punchreel.git
+cd punchreel
 npm install
 npm run dev:web      # UI only in a browser (fast iteration)
 npm start            # build UI + launch the Electron app

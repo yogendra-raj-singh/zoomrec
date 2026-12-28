@@ -7,8 +7,8 @@ const fs = require('fs')
 const root = path.join(__dirname, '..')
 const outDirs = [path.join(root, 'docs'), path.join(root, 'site', 'img')]
 
-ipcMain.on('zoomrec:is-selftest', (e) => { e.returnValue = false })
-ipcMain.handle('zoomrec:sources', async () => ([
+ipcMain.on('punchreel:is-selftest', (e) => { e.returnValue = false })
+ipcMain.handle('punchreel:sources', async () => ([
   {
     id: 'display:1',
     displayId: 1,
@@ -23,10 +23,10 @@ ipcMain.handle('zoomrec:sources', async () => ([
     primary: true,
   },
 ]))
-ipcMain.handle('zoomrec:has-ffmpeg', () => true)
-ipcMain.handle('zoomrec:get-videos-dir', () => 'C:\\Users\\you\\Videos\\ZoomRec')
-ipcMain.handle('zoomrec:display-info', () => ({ bounds: { x: 0, y: 0, width: 1920, height: 1200 }, scaleFactor: 1, id: 1, size: { width: 1920, height: 1200 } }))
-ipcMain.handle('zoomrec:set-shortcuts', () => ({ ok: true }))
+ipcMain.handle('punchreel:has-ffmpeg', () => true)
+ipcMain.handle('punchreel:get-videos-dir', () => 'C:\\Users\\you\\Videos\\PunchReel')
+ipcMain.handle('punchreel:display-info', () => ({ bounds: { x: 0, y: 0, width: 1920, height: 1200 }, scaleFactor: 1, id: 1, size: { width: 1920, height: 1200 } }))
+ipcMain.handle('punchreel:set-shortcuts', () => ({ ok: true }))
 
 const TABS = [
   ['capture', 'Capture', null],

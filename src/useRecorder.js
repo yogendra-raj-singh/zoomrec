@@ -742,7 +742,7 @@ export function useRecorder(settings) {
         audioCodec: audioMuxCodecRef.current || undefined,
         convertToMp4: settingsRef.current.convertToMp4,
         dir: settingsRef.current.saveFolder || undefined,
-        prefix: settingsRef.current.filePrefix || 'ZoomRec',
+        prefix: settingsRef.current.filePrefix || 'PunchReel',
       })
       if (api.restore) api.restore()
       if (res?.ok) setResult({ ...res, mime, duration, at: Date.now() })
@@ -969,7 +969,7 @@ export function useRecorder(settings) {
         try {
           const begun = await api.recordingBegin({
             dir: s.saveFolder || undefined,
-            prefix: s.filePrefix || 'ZoomRec',
+            prefix: s.filePrefix || 'PunchReel',
             mime: 'video/mp4',
           })
           if (begun?.ok) token = begun.token

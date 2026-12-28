@@ -3,249 +3,313 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ZoomRec — Screen recorder that zooms in on your clicks</title>
+  <title>PunchReel — Screen recorder that zooms in on your clicks</title>
   <meta name="description" content="Free, open-source Windows screen recorder with a cinematic auto-zoom camera that follows your cursor and clicks. Record once — share without editing." />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="theme-color" content="#F2EEE6" />
   <link rel="icon" href="img/logo.png" />
+  <link rel="preload" href="fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/SpaceGrotesk-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top">
-      <img src="img/logo.png" alt="" width="30" height="30" />
-      <span>ZoomRec</span>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="PunchReel home">
+      <img src="img/logo.png" alt="" width="26" height="26" />
+      <span>PunchReel</span>
     </a>
-    <nav class="links" aria-label="Main">
-      <a href="#features">Features</a>
-      <a href="#gallery">Screenshots</a>
-      <a href="#how">How it works</a>
-      <a href="#security">Security</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#craft">Craft</a>
+      <a href="#gallery">Interface</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#privacy">Privacy</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm" href="https://github.com/yogendra-raj-singh/zoomrec/releases/latest">Download</a>
+    <a class="dl" href="https://github.com/yogendra-raj-singh/punchreel/releases/latest">
+      Download <span aria-hidden="true">↓</span>
+    </a>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
+  <!-- HERO -->
   <section class="hero">
-    <div class="glow g1"></div>
-    <div class="glow g2"></div>
-    <div class="wrap">
-      <span class="pill">✦ Free &amp; open source · Windows 10/11 · Portable</span>
-      <h1>Never edit a screen recording <em>again.</em></h1>
-      <p class="sub">ZoomRec is a screen recorder with a built-in auto-zoom camera. Every click zooms smoothly into what you're doing, follows your cursor, and glides back out when you pause — so the clip is ready to share the second you hit stop.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/yogendra-raj-singh/zoomrec/releases/latest">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          Download for Windows
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/yogendra-raj-singh/zoomrec">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a10.9 10.9 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-          View source
-        </a>
-      </div>
-      <p class="meta">v1.0.0 · MIT license · 111 MB portable exe · No install, no account, no telemetry</p>
-
-      <div class="hero-shot">
-        <img src="img/shot-capture.png" alt="ZoomRec main window showing capture source, preview and zoom presets" width="1468" height="975" />
-      </div>
-    </div>
-  </section>
-
-  <section class="strip">
-    <div class="wrap strip-in">
-      <div><b>0</b><span>editing steps after recording</span></div>
-      <div><b>H.264</b><span>hardware-encoded MP4 out</span></div>
-      <div><b>60 fps</b><span>up to native resolution</span></div>
-      <div><b>6</b><span>aspect ratios incl. 9:16 Shorts</span></div>
-    </div>
-  </section>
-
-  <section id="features" class="section">
-    <div class="wrap">
-      <p class="eyebrow">Features</p>
-      <h2>Everything you need in a silent recorder</h2>
-      <p class="lead">Built for demos, tutorials, bug reports and short-form video — without the OBS learning curve or an editing timeline.</p>
-      <div class="grid">
-        <article class="card">
-          <div class="ico">🎯</div>
-          <h3>Click-to-zoom camera</h3>
-          <p>Every click centres a virtual camera on that spot and zooms in smoothly. Move the mouse and the focus box follows you.</p>
-        </article>
-        <article class="card">
-          <div class="ico">🎞️</div>
-          <h3>Idle zoom-out</h3>
-          <p>When you stop clicking, the camera glides back to the full-screen overview with cinematic exponential easing.</p>
-        </article>
-        <article class="card">
-          <div class="ico">🔍</div>
-          <h3>Crisp native text</h3>
-          <p>Full-frame draws at 1:1 with no resampling, so UI text stays pixel sharp at 1080p, 1440p or native 4K.</p>
-        </article>
-        <article class="card">
-          <div class="ico">🎙️</div>
-          <h3>Mic + system audio</h3>
-          <p>Record microphone and Windows loopback audio together with live levels, mixed to AAC stereo 48 kHz.</p>
-        </article>
-        <article class="card">
-          <div class="ico">🧑‍💻</div>
-          <h3>Webcam overlay</h3>
-          <p>Picture-in-picture webcam with circle or rounded shape, mirror, position and size — baked into the recording.</p>
-        </article>
-        <article class="card">
-          <div class="ico">🧠</div>
-          <h3>Flat memory, long sessions</h3>
-          <p>The MP4 streams to disk in 2 MB chunks while recording, so RAM stays flat no matter how long you record.</p>
-        </article>
-        <article class="card">
-          <div class="ico">📱</div>
-          <h3>Every aspect ratio</h3>
-          <p>Full screen, 16:9, 16:10, 4:3, 1:1 and 9:16 vertical for Shorts, Reels and TikTok — set once.</p>
-        </article>
-        <article class="card">
-          <div class="ico">⚡</div>
-          <h3>Hardware encoding</h3>
-          <p>WebCodecs picks hardware H.264 automatically (VP9/AV1 fallbacks), so recording doesn't lag your screen.</p>
-        </article>
-        <article class="card">
-          <div class="ico">⌨️</div>
-          <h3>Global hotkeys</h3>
-          <p>Start and stop from anywhere — Ctrl+Shift+R/S, F9, F10 or Alt — while the window is minimised.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="gallery" class="section alt">
-    <div class="wrap">
-      <p class="eyebrow">Screenshots</p>
-      <h2>One clean window, every control</h2>
-      <p class="lead">Live preview, four presets, and tabbed settings for capture, camera, media, output and style.</p>
-
-      <div class="gallery">
-        <figure class="g-main">
-          <img id="galleryBig" src="img/shot-capture.png" alt="ZoomRec capture settings" width="1468" height="975" />
-        </figure>
-        <div class="g-thumbs" role="tablist" aria-label="Screenshots">
-          <button class="thumb active" data-src="img/shot-capture.png" data-alt="Capture settings: aspect ratio, quality and frame rate">
-            <img src="img/shot-capture.png" alt="" />
-            <span>Capture</span>
-          </button>
-          <button class="thumb" data-src="img/shot-camera.png" data-alt="Camera settings: zoom trigger, motion feel, zoom strength">
-            <img src="img/shot-camera.png" alt="" />
-            <span>Camera</span>
-          </button>
-          <button class="thumb" data-src="img/shot-media.png" data-alt="Media settings: microphone, system audio and webcam">
-            <img src="img/shot-media.png" alt="" />
-            <span>Media</span>
-          </button>
-          <button class="thumb" data-src="img/shot-output.png" data-alt="Output settings: codec, bitrate, folder and file prefix">
-            <img src="img/shot-output.png" alt="" />
-            <span>Output</span>
-          </button>
-          <button class="thumb" data-src="img/shot-style.png" data-alt="Style settings: themes, accents and hotkeys">
-            <img src="img/shot-style.png" alt="" />
-            <span>Style</span>
-          </button>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span> Auto-zoom screen recorder · Windows 10/11 · v1.0.0</p>
+        <h1>Record it once.<br />It <em>zooms</em> itself.</h1>
+        <p class="lede">PunchReel puts a virtual camera between your screen and the recording. Every click pushes in on what you are doing, the frame follows your pointer, and the view glides back out when you pause. What lands on disk is already ready to share.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="https://github.com/yogendra-raj-singh/punchreel/releases/latest">
+            Download for Windows
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg>
+          </a>
+          <a class="btn btn-line" href="https://github.com/yogendra-raj-singh/punchreel">Source on GitHub</a>
         </div>
+        <dl class="facts">
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Install</dt><dd>Portable · 111 MB</dd></div>
+          <div><dt>Telemetry</dt><dd>None</dd></div>
+        </dl>
       </div>
+
+      <figure class="hero-shot reveal">
+        <div class="frame">
+          <img src="img/shot-capture.png" width="1468" height="975" alt="PunchReel main window: live preview, capture source and zoom presets" />
+        </div>
+        <figcaption>Fig. 01 — The whole app: preview on the left, presets and capture controls on the right.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="how" class="section">
+  <!-- SPEC MARQUEE -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>60 fps capture</span><span>·</span><span>Native 1:1 text</span><span>·</span><span>Hardware H.264</span><span>·</span><span>Mic + system audio</span><span>·</span><span>Webcam overlay</span><span>·</span><span>Six aspect ratios</span><span>·</span><span>Flat RAM</span><span>·</span><span>0 bytes uploaded</span><span>·</span>
+      <span>60 fps capture</span><span>·</span><span>Native 1:1 text</span><span>·</span><span>Hardware H.264</span><span>·</span><span>Mic + system audio</span><span>·</span><span>Webcam overlay</span><span>·</span><span>Six aspect ratios</span><span>·</span><span>Flat RAM</span><span>·</span><span>0 bytes uploaded</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <section class="why" id="craft">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2>Record once. Share straight away.</h2>
-      <div class="steps">
-        <div class="step"><span>1</span><h3>Pick your screen</h3><p>Choose a monitor — ZoomRec captures it at native resolution with native Chromium capture or ffmpeg DXGI fallback.</p></div>
-        <div class="step"><span>2</span><h3>Hit record</h3><p>A short countdown runs and the window minimises. The camera zooms in on clicks, follows your pointer and eases back out.</p></div>
-        <div class="step"><span>3</span><h3>Stop anywhere</h3><p>Press the global hotkey. The MP4 is saved to Videos/ZoomRec — ready to upload, with no timeline needed.</p></div>
+      <p class="label">Why it feels edited</p>
+      <h2>The zoom is part of the recording, not a step after it.</h2>
+      <div class="rows">
+        <article class="row reveal">
+          <span class="idx">01</span>
+          <h3>Click, and the camera follows.</h3>
+          <p>Each click centres the view on that spot and eases in. No keyframes, no timeline, no second pass on an editor.</p>
+        </article>
+        <article class="row reveal">
+          <span class="idx">02</span>
+          <h3>Pause, and it pulls back.</h3>
+          <p>After a few quiet seconds the camera glides to the full-screen overview with frame-rate-independent easing that never overshoots.</p>
+        </article>
+        <article class="row reveal">
+          <span class="idx">03</span>
+          <h3>Stop, and it is done.</h3>
+          <p>An H.264 MP4 with stereo audio and optional webcam lands in <code>Videos/PunchReel</code>. Upload it as-is.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="security" class="section alt">
-    <div class="wrap split">
+  <!-- CAPABILITIES -->
+  <section class="caps">
+    <div class="wrap">
+      <p class="label">In the box</p>
+      <h2>A recorder with opinions.</h2>
+      <div class="cap-grid">
+        <article class="cap reveal">
+          <span class="num">A</span>
+          <h3>Crisp native pixels</h3>
+          <p>Full-frame draws at 1:1 with no resampling, at 720p, 1080p, 1440p or the screen's native resolution.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="num">B</span>
+          <h3>Hardware encoding</h3>
+          <p>WebCodecs picks a hardware H.264 encoder automatically, with VP9 and AV1 fallbacks when needed.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="num">C</span>
+          <h3>Two audio inputs</h3>
+          <p>Microphone and Windows loopback audio are mixed live into one AAC stereo track at 48 kHz.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="num">D</span>
+          <h3>Webcam overlay</h3>
+          <p>A circle or rounded picture-in-picture, mirrored, in any corner and size you pick.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="num">E</span>
+          <h3>Stacked aspect ratios</h3>
+          <p>Full screen, 16:9, 16:10, 4:3, 1:1 and 9:16 vertical — presets for Shorts, Reels and TikTok.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="num">F</span>
+          <h3>Flat memory</h3>
+          <p>MP4 chunks stream to disk while recording, so an hour-long session costs the same RAM as a ten-second one.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="num">G</span>
+          <h3>Global hotkeys</h3>
+          <p>Start and stop from anywhere — Ctrl+Shift+R/S, F9, F10 or Alt+R/S — even while minimised.</p>
+        </article>
+        <article class="cap reveal">
+          <span class="num">H</span>
+          <h3>Quiet UI</h3>
+          <p>Presets, four themes and five accents. The preview detaches itself when the window is out of sight.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-sec" id="gallery">
+    <div class="wrap">
+      <div class="gal-head">
+        <div>
+          <p class="label light">The interface</p>
+          <h2>Four tabs. Nothing buried.</h2>
+        </div>
+        <p class="gal-note">Every screenshot below is the shipped build — capture, camera, media, output and style settings.</p>
+      </div>
+
+      <figure class="gal-main reveal">
+        <div class="frame dark">
+          <img id="galleryBig" src="img/shot-capture.png" alt="Capture settings: aspect ratio, quality and frame rate" width="1468" height="975" />
+        </div>
+        <figcaption class="gal-cap">
+          <span id="galleryIndex">01 / 05</span>
+          <span id="galleryLabel">Capture — aspect ratio, quality and frame rate</span>
+        </figcaption>
+      </figure>
+
+      <div class="thumbs" role="tablist" aria-label="Screenshots">
+        <button class="thumb is-active" role="tab" aria-selected="true" data-src="img/shot-capture.png" data-label="Capture — aspect ratio, quality and frame rate" data-index="01 / 05">
+          <img src="img/shot-capture.png" alt="" /><span>Capture</span>
+        </button>
+        <button class="thumb" role="tab" aria-selected="false" data-src="img/shot-camera.png" data-label="Camera — zoom trigger, motion feel and strength" data-index="02 / 05">
+          <img src="img/shot-camera.png" alt="" /><span>Camera</span>
+        </button>
+        <button class="thumb" role="tab" aria-selected="false" data-src="img/shot-media.png" data-label="Media — microphone, system audio and webcam" data-index="03 / 05">
+          <img src="img/shot-media.png" alt="" /><span>Media</span>
+        </button>
+        <button class="thumb" role="tab" aria-selected="false" data-src="img/shot-output.png" data-label="Output — codec, bitrate and save location" data-index="04 / 05">
+          <img src="img/shot-output.png" alt="" /><span>Output</span>
+        </button>
+        <button class="thumb" role="tab" aria-selected="false" data-src="img/shot-style.png" data-label="Style — themes, accents and hotkeys" data-index="05 / 05">
+          <img src="img/shot-style.png" alt="" /><span>Style</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="workflow" id="workflow">
+    <div class="wrap">
+      <p class="label">Workflow</p>
+      <h2>Three steps, then you are done.</h2>
+      <ol class="flow">
+        <li class="reveal">
+          <span class="step-n">1</span>
+          <h3>Choose the screen</h3>
+          <p>Whole-monitor capture at native resolution. Chromium's native capturer first, with ffmpeg DXGI and GDI as quiet fallbacks.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-n">2</span>
+          <h3>Press record</h3>
+          <p>A short countdown runs, the window minimises, and the camera starts following your clicks and cursor.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-n">3</span>
+          <h3>Stop anywhere</h3>
+          <p>The hotkey works even minimised. The file is saved and playable from the app with one click.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="dark" id="privacy">
+    <div class="wrap dark-grid">
       <div>
-        <p class="eyebrow">Private by design</p>
-        <h2>Your screen never leaves your PC</h2>
-        <p class="lead">ZoomRec has no accounts, no cloud, no analytics and no auto-update. The code is MIT-licensed and auditable.</p>
+        <p class="label light">Private by design</p>
+        <h2>Your screen never leaves this machine.</h2>
+        <p class="dark-lede">No accounts. No cloud. No analytics. No auto-update. The entire app is MIT-licensed and auditable in an afternoon.</p>
         <ul class="checks">
-          <li>Sandboxed renderer with context isolation and no Node integration</li>
+          <li>Sandboxed renderer with context isolation, no Node integration</li>
           <li>Strict Content-Security-Policy — no remote scripts</li>
-          <li>No network requests in the whole app</li>
+          <li>Zero network requests in the source</li>
+          <li>Fixed IPC allow-list between page and main process</li>
           <li>Authenticode-signed release builds</li>
-          <li>Fixed IPC allow-list between UI and main process</li>
         </ul>
-        <a class="btn btn-ghost" href="https://github.com/yogendra-raj-singh/zoomrec/blob/main/SECURITY.md">Read the security model</a>
+        <a class="textlink on-dark" href="https://github.com/yogendra-raj-singh/punchreel/blob/main/SECURITY.md">Read the security model <span aria-hidden="true">→</span></a>
       </div>
-      <div class="codecard" aria-hidden="true">
-<pre><span class="c">// package.json</span>
-<span class="k">"build"</span>: {
-  <span class="k">"win"</span>: { <span class="k">"target"</span>: [<span class="s">"portable"</span>] }
-}
+      <div class="terminal" aria-hidden="true">
+        <div class="term-bar"><span></span><span></span><span></span><em>punchreel — build</em></div>
+        <pre><span class="c">// what the app talks to</span>
+<span class="k">capture</span>  →  your monitor
+<span class="k">encode</span>   →  <span class="a">hardware H.264</span>
+<span class="k">mux</span>      →  <span class="n">Videos/PunchReel/*.mp4</span>
 
-<span class="c">// no cloud. no telemetry. no tracking.</span>
-<span class="f">local</span> →
-  <span class="n">Videos/ZoomRec/ZoomRec-*.mp4</span></pre>
+<span class="c">// what it never touches</span>
+network    <span class="off">off</span>
+accounts   <span class="off">none</span>
+telemetry  <span class="off">none</span></pre>
       </div>
     </div>
   </section>
 
-  <section id="faq" class="section">
-    <div class="wrap">
-      <p class="eyebrow">FAQ</p>
-      <h2>Questions, answered</h2>
-      <div class="faq">
-        <details>
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="label">Questions</p>
+        <h2>Before you download.</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
           <summary>Does running the exe install anything?</summary>
-          <p>No. It's a portable app: it self-extracts to a temp folder, launches automatically, and removes the temp files on exit. Settings live in <code>%APPDATA%\ZoomRec</code> and recordings in <code>Videos\ZoomRec</code>.</p>
+          <p>No. It is a portable app: it unpacks to a temp folder, launches itself, and removes the temp files on exit. Settings live in <code>%APPDATA%\PunchReel</code> and recordings in <code>Videos\PunchReel</code>.</p>
         </details>
         <details>
           <summary>Is ffmpeg required?</summary>
-          <p>No. ZoomRec prefers native Chromium screen capture. If your system blocks it (some VMs and remote sessions), it falls back to ffmpeg for DXGI/GDI capture and for MP4 remuxing. Installing it on PATH or via WinGet is recommended.</p>
+          <p>No. Native Chromium capture is preferred; ffmpeg is only a fallback for blocked capture sessions and for MP4 remuxing. Installing it on PATH or via WinGet is recommended.</p>
         </details>
         <details>
-          <summary>What sizes and aspect ratios can I export?</summary>
-          <p>Full screen, 16:9, 16:10, 4:3, 1:1 and 9:16, at 720p, 1080p, 1440p or native resolution, 24–60 fps.</p>
+          <summary>Which sizes can I export?</summary>
+          <p>720p, 1080p, 1440p or native resolution at 24–60 fps, in full-screen, 16:9, 16:10, 4:3, 1:1 or 9:16.</p>
         </details>
         <details>
-          <summary>Why is the exe unsigned / unknown publisher?</summary>
-          <p>Release builds carry an Authenticode signature; because it isn't a purchased EV certificate yet, Windows may show a SmartScreen prompt on first run. The source is public and the build is reproducible from this repo.</p>
-        </details>
-        <details>
-          <summary>Can I contribute?</summary>
-          <p>Yes please — see <a href="https://github.com/yogendra-raj-singh/zoomrec/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>. Cross-platform capture, captions and GIF export are open issues.</p>
+          <summary>Why might Windows show a SmartScreen prompt?</summary>
+          <p>Release builds carry an Authenticode signature, but they are not on a purchased EV certificate yet, so a first-run reputation prompt can appear. The source and build scripts are public.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="feedback">
-    <div class="wrap narrow">
-      <p class="eyebrow">Feedback</p>
-      <h2>Found a bug or have an idea?</h2>
-      <p class="lead">Send it straight to the developer, or open an issue on GitHub.</p>
+  <!-- FEEDBACK -->
+  <section class="feedback" id="feedback">
+    <div class="wrap feedback-grid">
+      <div>
+        <p class="label">Feedback</p>
+        <h2>Tell us what to fix.</h2>
+        <p class="fb-copy">Found a bug, a missing feature, or a screen it doesn't like? Messages go straight to the developer's inbox.</p>
+        <p class="fb-alt">Prefer GitHub? <a class="textlink" href="https://github.com/yogendra-raj-singh/punchreel/issues">Open an issue</a>.</p>
+      </div>
       <form id="feedbackForm" class="form">
-        <div class="row">
+        <div class="fields">
           <label>Name<input name="name" type="text" maxlength="80" placeholder="Your name" required /></label>
-          <label>Email<input name="email" type="email" maxlength="120" placeholder="you@example.com" /></label>
+          <label>Email <span class="opt">(optional)</span><input name="email" type="email" maxlength="120" placeholder="you@example.com" /></label>
         </div>
-        <label>Message<textarea name="message" rows="4" maxlength="2000" placeholder="What happened, or what would make ZoomRec better?" required></textarea></label>
-        <button class="btn btn-primary" type="submit">Send feedback</button>
-        <p id="feedbackMsg" class="form-msg" hidden>Thanks — message received! We read every one.</p>
+        <label>Message<textarea name="message" rows="4" maxlength="2000" placeholder="What happened, or what would make PunchReel better?" required></textarea></label>
+        <div class="form-foot">
+          <button class="btn btn-solid" type="submit">Send feedback</button>
+          <p id="feedbackMsg" class="form-msg" hidden>Received — thank you. We read every message.</p>
+        </div>
       </form>
     </div>
   </section>
 
-  <section class="cta-band">
+  <!-- CTA -->
+  <section class="cta">
     <div class="wrap">
-      <h2>Ready to record once and share?</h2>
-      <p>Free, open source, portable. Windows 10/11.</p>
-      <a class="btn btn-primary" href="https://github.com/yogendra-raj-singh/zoomrec/releases/latest">Download ZoomRec 1.0.0</a>
+      <p class="label">Ready when you are</p>
+      <h2 class="cta-title">Download, double-click,<br /><em>record.</em></h2>
+      <div class="actions center">
+        <a class="btn btn-solid" href="https://github.com/yogendra-raj-singh/punchreel/releases/latest">
+          Download PunchReel 1.0.0
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg>
+        </a>
+        <a class="btn btn-line" href="https://github.com/yogendra-raj-singh/punchreel/releases">Checksums &amp; notes</a>
+      </div>
+      <p class="fine">Windows 10/11 x64 · MIT license · No install · SHA-256 published with every release</p>
     </div>
   </section>
 
@@ -253,11 +317,17 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="brand">
-      <img src="img/logo.png" alt="" width="24" height="24" />
-      <span>ZoomRec</span>
-    </div>
-    <p>MIT licensed · <a href="https://github.com/yogendra-raj-singh/zoomrec">GitHub</a> · <a href="https://github.com/yogendra-raj-singh/zoomrec/releases">Releases</a> · <a href="https://github.com/yogendra-raj-singh/zoomrec/issues">Issues</a></p>
+    <a class="brand" href="#top">
+      <img src="img/logo.png" alt="" width="22" height="22" />
+      <span>PunchReel</span>
+    </a>
+    <p class="foot-note">Record it once. It zooms itself.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://github.com/yogendra-raj-singh/punchreel">GitHub</a>
+      <a href="https://github.com/yogendra-raj-singh/punchreel/releases">Releases</a>
+      <a href="https://github.com/yogendra-raj-singh/punchreel/issues">Issues</a>
+      <a href="https://github.com/yogendra-raj-singh/punchreel/blob/main/LICENSE">MIT</a>
+    </nav>
   </div>
 </footer>
 

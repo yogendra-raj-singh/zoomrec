@@ -4,7 +4,7 @@
 // Certificate lookup, in order:
 //   1. ZR_CERT_PFX + ZR_CERT_PASS   — a .pfx file (e.g. a purchased OV/EV cert)
 //   2. ZR_CERT_SHA1                 — thumbprint of a cert in CurrentUser\My
-//   3. newest CodeSigningCert in CurrentUser\My whose subject contains "ZoomRec"
+//   3. newest CodeSigningCert in CurrentUser\My whose subject contains "PunchReel"
 const { spawnSync } = require('child_process')
 const fs = require('fs')
 const path = require('path')
@@ -25,20 +25,20 @@ function findSigntool() {
 function storeThumbprint() {
   const ps = spawnSync('powershell.exe', [
     '-NoProfile', '-Command',
-    "(Get-ChildItem Cert:\\CurrentUser\\My -CodeSigningCert | Where-Object { $_.Subject -like '*ZoomRec*' } | Sort-Object NotAfter -Descending | Select-Object -First 1).Thumbprint",
+    "(Get-ChildItem Cert:\\CurrentUser\\My -CodeSigningCert | Where-Object { $_.Subject -like '*PunchReel*' } | Sort-Object NotAfter -Descending | Select-Object -First 1).Thumbprint",
   ], { encoding: 'utf8' })
   return (ps.stdout || '').trim()
 }
 
-const exe = process.argv[2] || 'release/ZoomRec 1.0.0.exe'
+const exe = process.argv[2] || 'release/PunchReel 1.0.0.exe'
 if (!fs.existsSync(exe)) {
   console.error('sign: executable not found: ' + exe)
   process.exit(1)
 }
 
 const args = ['sign', '/fd', 'sha256', '/tr', 'http://timestamp.digicert.com', '/td', 'sha256']
-const localPfx = path.join(process.env.USERPROFILE || process.env.HOME || '', '.zoomrec', 'zoomrec-codesign.pfx')
-const localPassFile = path.join(process.env.USERPROFILE || process.env.HOME || '', '.zoomrec', 'pass.txt')
+const localPfx = path.join(process.env.USERPROFILE || process.env.HOME || '', '.punchreel', 'punchreel-codesign.pfx')
+const localPassFile = path.join(process.env.USERPROFILE || process.env.HOME || '', '.punchreel', 'pass.txt')
 let pfx = process.env.ZR_CERT_PFX
 let pfxPass = process.env.ZR_CERT_PASS
 if (!pfx && fs.existsSync(localPfx)) {

@@ -242,7 +242,7 @@ function PreviewCard({ rec, settings }) {
               <div className="min-w-0">
                 <div className="text-[13px] font-medium truncate">{baseName(rec.result.path)}</div>
                 <div className="text-[11px] text-[color:var(--color-faint)] tabular-nums truncate" title={rec.result.dir || ''}>
-                  {fmtSize(rec.result.size)} · {fmtTime(rec.result.duration || 0)} · saved to {rec.result.dir ? baseName(rec.result.dir) : 'Videos/ZoomRec'}
+                  {fmtSize(rec.result.size)} · {fmtTime(rec.result.duration || 0)} · saved to {rec.result.dir ? baseName(rec.result.dir) : 'Videos/PunchReel'}
                 </div>
               </div>
               <div className="ml-auto flex items-center gap-2 shrink-0">
@@ -344,7 +344,7 @@ function SettingsPanel({ rec, settings, update, applyPreset, resetSettings }) {
     if (dir) update('saveFolder', dir)
   }
 
-  const saveDir = settings.saveFolder || savedDir || 'Videos › ZoomRec'
+  const saveDir = settings.saveFolder || savedDir || 'Videos › PunchReel'
 
   return (
     <Panel className="h-full flex flex-col overflow-hidden">
@@ -811,7 +811,7 @@ function SettingsPanel({ rec, settings, update, applyPreset, resetSettings }) {
                   value={settings.filePrefix}
                   maxLength={40}
                   onChange={(e) => update('filePrefix', e.target.value)}
-                  placeholder="ZoomRec"
+                  placeholder="PunchReel"
                   className="w-full h-9 px-3 rounded-lg bg-[rgba(255,255,255,0.05)] border border-[color:var(--color-line)] text-[12px] text-[color:var(--color-text)] outline-none focus:border-[color:var(--color-accent)]"
                 />
               </div>
@@ -879,7 +879,7 @@ function SettingsPanel({ rec, settings, update, applyPreset, resetSettings }) {
 
       <div className="border-t border-[color:var(--color-line)] px-4 py-3 flex items-center gap-2 text-[11px] text-[color:var(--color-faint)]">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></svg>
-        <span className="truncate">{settings.saveFolder ? `Saves to ${settings.saveFolder}` : 'Saves to Videos › ZoomRec'}</span>
+        <span className="truncate">{settings.saveFolder ? `Saves to ${settings.saveFolder}` : 'Saves to Videos › PunchReel'}</span>
       </div>
     </Panel>
   )
@@ -914,7 +914,7 @@ export default function App() {
       <header className="flex items-center gap-3 shrink-0">
         <Logo />
         <div>
-          <div className="text-[16px] font-semibold leading-tight tracking-[-0.01em]">ZoomRec</div>
+          <div className="text-[16px] font-semibold leading-tight tracking-[-0.01em]">PunchReel</div>
           <div className="text-[12px] text-[color:var(--color-muted)] leading-tight mt-0.5">Auto-zoom screen recorder — smooth camera, zero editing</div>
         </div>
         <div className="ml-auto flex items-center gap-2">
