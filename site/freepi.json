@@ -1,0 +1,9 @@
+{
+  "title": "ZoomRec feedback",
+  "collections": {
+    "feedback": {
+      "rule": "private-inbox",
+      "fields": ["name", "email", "message"]
+    }
+  }
+}

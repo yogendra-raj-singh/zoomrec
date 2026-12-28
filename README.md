@@ -23,6 +23,8 @@
   </a>
 </p>
 
+🌐 **[Website](https://zoomrec.sandboxes.club)** · ⬇️ **[Download for Windows](https://github.com/yogendra-raj-singh/zoomrec/releases/latest)** · 📚 [Docs](#how-it-works)
+
 ![ZoomRec interface](docs/screenshot.png)
 
 ## Why ZoomRec?
