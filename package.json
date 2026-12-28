@@ -31,7 +31,9 @@
     "start": "vite build && electron .",
     "selftest": "vite build && electron . --selftest",
     "screenshot": "vite build && electron scripts/screenshot.js",
-    "dist": "vite build && electron-builder --win portable"
+    "sign": "node scripts/sign.js",
+    "dist": "vite build && electron-builder --win portable",
+    "dist:signed": "vite build && electron-builder --win portable && node scripts/sign.js"
   },
   "build": {
     "appId": "com.zoomrec.app",

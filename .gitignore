@@ -13,6 +13,15 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
+# signing material — never commit private keys or passwords
+*.pfx
+*.cer
+*.p12
+*.pvk
+.zoomrec/
+.env
+.env.*
+
 # editor / IDE
 .idea/
 .vscode/*

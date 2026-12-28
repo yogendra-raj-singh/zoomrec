@@ -158,6 +158,14 @@ Prints `SELFTEST_RESULT {"ok":true,...}` when the full pipeline works on your ma
 - Sandboxed renderer, `contextIsolation`, no Node integration, strict CSP,
   navigation denied, fixed IPC allow-list. See [SECURITY.md](SECURITY.md) for the
   full security model and how to report vulnerabilities.
+- **Code signing**: release builds are Authenticode signed (SHA-256, RFC 3161
+  timestamp). To sign your own build, create a certificate and run
+  `npm run sign` (or `npm run dist:signed`):
+  - `./scripts/make-dev-cert.ps1` creates a local self-signed cert in `~/.zoomrec`
+    (trusted only on machines where you install its `.cer`), or
+  - set `ZR_CERT_PFX` + `ZR_CERT_PASS` (or `ZR_CERT_SHA1`) to use a real
+    Authenticode certificate from your CA.
+  See `scripts/sign.js` for details.
 
 ## Roadmap
 
