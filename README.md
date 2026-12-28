@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="electron/icon.png" width="96" alt="PunchReel logo" />
+  <img src="electron/icon.png" width="96" alt="ZoomRec logo" />
 </p>
 
-<h1 align="center">PunchReel</h1>
+<h1 align="center">ZoomRec</h1>
 
 <p align="center">
   <b>A Windows screen recorder with a cinematic auto-zoom camera that follows your cursor and clicks.</b><br/>
@@ -10,34 +10,34 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yogendra-raj-singh/punchreel/releases/latest">
-    <img src="https://img.shields.io/github/v/release/yogendra-raj-singh/punchreel?style=flat-square" alt="latest release" />
+  <a href="https://github.com/yogendra-raj-singh/zoomrec/releases/latest">
+    <img src="https://img.shields.io/github/v/release/yogendra-raj-singh/zoomrec?style=flat-square" alt="latest release" />
   </a>
-  <a href="https://github.com/yogendra-raj-singh/punchreel/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/yogendra-raj-singh/punchreel?style=flat-square" alt="MIT license" />
+  <a href="https://github.com/yogendra-raj-singh/zoomrec/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/yogendra-raj-singh/zoomrec?style=flat-square" alt="MIT license" />
   </a>
   <img src="https://img.shields.io/badge/platform-Windows-0078D6?style=flat-square" alt="Windows" />
   <img src="https://img.shields.io/badge/stack-Electron%20%7C%20React%20%7C%20WebCodecs-5b8cff?style=flat-square" alt="Electron, React, WebCodecs" />
-  <a href="https://github.com/yogendra-raj-singh/punchreel/stargazers">
-    <img src="https://img.shields.io/github/stars/yogendra-raj-singh/punchreel?style=flat-square" alt="stars" />
+  <a href="https://github.com/yogendra-raj-singh/zoomrec/stargazers">
+    <img src="https://img.shields.io/github/stars/yogendra-raj-singh/zoomrec?style=flat-square" alt="stars" />
   </a>
 </p>
 
-🌐 **[Website](https://punchreel.sandboxes.club)** · ⬇️ **[Download for Windows](https://github.com/yogendra-raj-singh/punchreel/releases/latest)** · 📚 [Docs](#how-it-works)
+🌐 **[Website](https://zoomrec.sandboxes.club)** · ⬇️ **[Download for Windows](https://github.com/yogendra-raj-singh/zoomrec/releases/latest)** · 📚 [Docs](#how-it-works)
 
-![PunchReel interface](docs/screenshot.png)
+![ZoomRec interface](docs/screenshot.png)
 
-## Why PunchReel?
+## Why ZoomRec?
 
 Recording a quick demo usually means recording full-screen video and then spending
-time in an editor adding zoom-ins on every click. PunchReel does that live while
+time in an editor adding zoom-ins on every click. ZoomRec does that live while
 recording:
 
 - **Click to zoom** — every click centres the virtual camera on that spot and zooms in smoothly.
 - **Follow the cursor** — while zoomed in, the camera pans gently to keep the pointer in a comfortable focus box.
 - **Idle zoom-out** — after a few quiet seconds the camera glides back to the full-screen overview.
 - **Crisp text** — native-resolution 1:1 full-frame draw, so UI text stays pixel sharp.
-- **One file out** — hardware H.264 encoded MP4 (AAC stereo audio, optional webcam PiP) saved straight to `Videos/PunchReel`.
+- **One file out** — hardware H.264 encoded MP4 (AAC stereo audio, optional webcam PiP) saved straight to `Videos/ZoomRec`.
 
 Everything runs locally on your machine. No accounts, no uploads, no telemetry.
 
@@ -61,7 +61,7 @@ Everything runs locally on your machine. No accounts, no uploads, no telemetry.
 
 **Option 1 — Download the portable app (recommended)**
 
-Grab `PunchReel 1.0.0.exe` from the [latest release](https://github.com/yogendra-raj-singh/punchreel/releases/latest)
+Grab `ZoomRec 1.0.0.exe` from the [latest release](https://github.com/yogendra-raj-singh/zoomrec/releases/latest)
 and double-click it. Nothing to install. (Windows 10/11, x64.)
 
 **Option 2 — Run from source**
@@ -71,8 +71,8 @@ Requirements: Node.js 20+ and, optionally, [ffmpeg](https://ffmpeg.org/) on `PAT
 MP4 remuxing.
 
 ```bash
-git clone https://github.com/yogendra-raj-singh/punchreel.git
-cd punchreel
+git clone https://github.com/yogendra-raj-singh/zoomrec.git
+cd zoomrec
 npm install
 npm start          # build UI + launch the desktop app
 ```
@@ -80,7 +80,7 @@ npm start          # build UI + launch the desktop app
 To create the portable exe yourself:
 
 ```bash
-npm run dist       # outputs release/PunchReel 1.0.0.exe
+npm run dist       # outputs release/ZoomRec 1.0.0.exe
 ```
 
 ## How to record
@@ -163,7 +163,7 @@ Prints `SELFTEST_RESULT {"ok":true,...}` when the full pipeline works on your ma
 - **Code signing**: release builds are Authenticode signed (SHA-256, RFC 3161
   timestamp). To sign your own build, create a certificate and run
   `npm run sign` (or `npm run dist:signed`):
-  - `./scripts/make-dev-cert.ps1` creates a local self-signed cert in `~/.punchreel`
+  - `./scripts/make-dev-cert.ps1` creates a local self-signed cert in `~/.zoomrec`
     (trusted only on machines where you install its `.cer`), or
   - set `ZR_CERT_PFX` + `ZR_CERT_PASS` (or `ZR_CERT_SHA1`) to use a real
     Authenticode certificate from your CA.
@@ -179,9 +179,9 @@ Prints `SELFTEST_RESULT {"ok":true,...}` when the full pipeline works on your ma
 
 ## Contributing
 
-Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). If PunchReel
+Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). If ZoomRec
 saves you editing time, a ⭐ helps others find it.
 
 ## License
 
-[MIT](LICENSE) © PunchReel contributors
+[MIT](LICENSE) © ZoomRec contributors

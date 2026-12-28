@@ -1,18 +1,18 @@
 {
-  "name": "punchreel",
-  "productName": "PunchReel",
+  "name": "zoomrec",
+  "productName": "ZoomRec",
   "version": "1.0.0",
   "description": "Screen recorder with automatic smooth zoom that follows your mouse and clicks. No post-editing needed.",
   "main": "electron/main.js",
-  "author": "PunchReel contributors",
+  "author": "ZoomRec contributors",
   "license": "MIT",
-  "homepage": "https://github.com/yogendra-raj-singh/punchreel#readme",
+  "homepage": "https://github.com/yogendra-raj-singh/zoomrec#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yogendra-raj-singh/punchreel.git"
+    "url": "https://github.com/yogendra-raj-singh/zoomrec.git"
   },
   "bugs": {
-    "url": "https://github.com/yogendra-raj-singh/punchreel/issues"
+    "url": "https://github.com/yogendra-raj-singh/zoomrec/issues"
   },
   "keywords": [
     "screen-recorder",
@@ -36,8 +36,8 @@
     "dist:signed": "vite build && electron-builder --win portable && node scripts/sign.js"
   },
   "build": {
-    "appId": "com.punchreel.app",
-    "productName": "PunchReel",
+    "appId": "com.zoomrec.app",
+    "productName": "ZoomRec",
     "files": [
       "dist/**",
       "electron/**",

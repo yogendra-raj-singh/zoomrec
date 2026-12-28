@@ -18,7 +18,7 @@ function cspOnBuild() {
     "form-action 'none'",
   ].join('; ')
   return {
-    name: 'punchreel-csp-on-build',
+    name: 'zoomrec-csp-on-build',
     apply: 'build',
     transformIndexHtml(html) {
       return html.replace('</head>', `    <meta http-equiv="Content-Security-Policy" content="${csp}" />\n  </head>`)

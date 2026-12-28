@@ -79,7 +79,7 @@ export const DEFAULTS = {
   accent: 'blue',
   hotkeys: 'default',
   saveFolder: '',
-  filePrefix: 'PunchReel',
+  filePrefix: 'ZoomRec',
 }
 
 export const PRESETS = {
@@ -157,7 +157,7 @@ export const PRESETS = {
   },
 }
 
-const STORAGE_KEY = 'punchreel:settings:v2'
+const STORAGE_KEY = 'zoomrec:settings:v2'
 
 export function loadSettings() {
   try {

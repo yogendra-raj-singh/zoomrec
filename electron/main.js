@@ -1,4 +1,4 @@
-// PunchReel — main process
+// ZoomRec — main process
 // Window, screen capture via ffmpeg (gdigrab → MJPEG stream), global cursor and
 // click tracking, saving recordings and MP4 conversion.
 const { app, BrowserWindow, ipcMain, desktopCapturer, screen, dialog, globalShortcut, shell, session } = require('electron')
@@ -79,19 +79,19 @@ function hasDdagrab() {
 // ---------- global mouse click hook (PowerShell, no native modules) ----------
 function startClickHook() {
   try {
-    const psPath = path.join(os.tmpdir(), 'punchreel-mouse.ps1')
+    const psPath = path.join(os.tmpdir(), 'zoomrec-mouse.ps1')
     const script = `
 Add-Type @"
 using System;
 using System.Runtime.InteropServices;
-public class PunchReelMouse {
+public class ZoomRecMouse {
   [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vKey);
 }
 "@
 $lPrev = $false; $rPrev = $false
 while ($true) {
-  $l = ([PunchReelMouse]::GetAsyncKeyState(1) -band 0x8000) -ne 0
-  $r = ([PunchReelMouse]::GetAsyncKeyState(2) -band 0x8000) -ne 0
+  $l = ([ZoomRecMouse]::GetAsyncKeyState(1) -band 0x8000) -ne 0
+  $r = ([ZoomRecMouse]::GetAsyncKeyState(2) -band 0x8000) -ne 0
   if ($l -and -not $lPrev) { [Console]::Out.WriteLine("L"); [Console]::Out.Flush() }
   if ($r -and -not $rPrev) { [Console]::Out.WriteLine("R"); [Console]::Out.Flush() }
   $lPrev = $l; $rPrev = $r
@@ -110,7 +110,7 @@ while ($true) {
           const now = performance.now()
           if (now - lastClickAt > 60) {
             lastClickAt = now
-            if (win && !win.isDestroyed()) win.webContents.send('punchreel:click', line.trim())
+            if (win && !win.isDestroyed()) win.webContents.send('zoomrec:click', line.trim())
           }
         }
       }
@@ -142,7 +142,7 @@ function startCursorLoop() {
     }
     if (!lastCursor || lastCursor.tx !== payload.tx || lastCursor.ty !== payload.ty || lastCursor.displayId !== payload.displayId) {
       lastCursor = payload
-      win.webContents.send('punchreel:cursor', payload)
+      win.webContents.send('zoomrec:cursor', payload)
     }
   }, 16)
 }
@@ -168,7 +168,7 @@ function createWindow() {
     backgroundColor: '#0b0e14',
     show: false,
     autoHideMenuBar: true,
-    title: 'PunchReel',
+    title: 'ZoomRec',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -282,7 +282,7 @@ function startFfmpegCapture({ displayId, fps = 60, displayIndex, forceGdigrab })
         // lets the IPC queue grow into a huge RAM backlog.
         if (state.inFlight < 2) {
           state.inFlight++
-          win.webContents.send('punchreel:frame', Buffer.from(full))
+          win.webContents.send('zoomrec:frame', Buffer.from(full))
         }
       }
       if (cap !== state) break
@@ -303,13 +303,13 @@ function stopFfmpegCapture() {
 }
 
 // ---------- IPC ----------
-ipcMain.on('punchreel:is-selftest', (e) => { e.returnValue = isSelftest })
+ipcMain.on('zoomrec:is-selftest', (e) => { e.returnValue = isSelftest })
 
-ipcMain.on('punchreel:frame-ack', () => {
+ipcMain.on('zoomrec:frame-ack', () => {
   if (cap && cap.inFlight > 0) cap.inFlight--
 })
 
-ipcMain.handle('punchreel:sources', async () => {
+ipcMain.handle('zoomrec:sources', async () => {
   const displays = screen.getAllDisplays()
   let capSources = []
   try {
@@ -335,12 +335,12 @@ ipcMain.handle('punchreel:sources', async () => {
   })
 })
 
-ipcMain.handle('punchreel:display-info', () => {
+ipcMain.handle('zoomrec:display-info', () => {
   const d = screen.getPrimaryDisplay()
   return { bounds: d.bounds, scaleFactor: d.scaleFactor, id: d.id, size: d.size }
 })
 
-ipcMain.handle('punchreel:capture-start', (_e, opts) => {
+ipcMain.handle('zoomrec:capture-start', (_e, opts) => {
   try {
     const res = startFfmpegCapture(opts || {})
     return res
@@ -349,22 +349,22 @@ ipcMain.handle('punchreel:capture-start', (_e, opts) => {
   }
 })
 
-ipcMain.handle('punchreel:capture-stop', () => {
+ipcMain.handle('zoomrec:capture-stop', () => {
   stopFfmpegCapture()
   return true
 })
 
-ipcMain.handle('punchreel:capture-stats', () => ({ frames: cap?.frames || 0, fps: cap?.fps || 0, err: cap?.err || '' }))
+ipcMain.handle('zoomrec:capture-stats', () => ({ frames: cap?.frames || 0, fps: cap?.fps || 0, err: cap?.err || '' }))
 
-ipcMain.handle('punchreel:has-ffmpeg', () => !!ffmpegPath())
+ipcMain.handle('zoomrec:has-ffmpeg', () => !!ffmpegPath())
 
 function targetDir(customDir) {
-  let dir = path.join(app.getPath('videos'), 'PunchReel')
+  let dir = path.join(app.getPath('videos'), 'ZoomRec')
   if (customDir && typeof customDir === 'string') {
     try {
       fs.mkdirSync(customDir, { recursive: true })
       dir = customDir
-    } catch { /* fall back to Videos/PunchReel */ }
+    } catch { /* fall back to Videos/ZoomRec */ }
   }
   fs.mkdirSync(dir, { recursive: true })
   return dir
@@ -374,7 +374,7 @@ function buildRawPath({ dir: customDir, prefix, mime }) {
   const dir = targetDir(customDir)
   const stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19)
   const ext = mime && mime.includes('mp4') ? 'mp4' : 'webm'
-  const cleanPrefix = String(prefix || 'PunchReel').replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 40) || 'PunchReel'
+  const cleanPrefix = String(prefix || 'ZoomRec').replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 40) || 'ZoomRec'
   return { dir, rawPath: path.join(dir, `${cleanPrefix}-${stamp}.${ext}`) }
 }
 
@@ -424,7 +424,7 @@ async function finalizeRecordingFile(rawPath, { duration, convertToMp4, codec, a
 let recSeq = 0
 const recFiles = new Map()
 
-ipcMain.handle('punchreel:recording-begin', async (_e, opts = {}) => {
+ipcMain.handle('zoomrec:recording-begin', async (_e, opts = {}) => {
   try {
     const { dir, rawPath } = buildRawPath({ dir: opts.dir, prefix: opts.prefix, mime: opts.mime || 'video/mp4' })
     const token = `rec-${Date.now()}-${++recSeq}`
@@ -436,7 +436,7 @@ ipcMain.handle('punchreel:recording-begin', async (_e, opts = {}) => {
   }
 })
 
-ipcMain.on('punchreel:recording-write', (_e, token, data, position) => {
+ipcMain.on('zoomrec:recording-write', (_e, token, data, position) => {
   const f = recFiles.get(token)
   if (!f || !data) return
   try {
@@ -449,7 +449,7 @@ ipcMain.on('punchreel:recording-write', (_e, token, data, position) => {
   }
 })
 
-ipcMain.handle('punchreel:recording-finish', async (_e, token, opts = {}) => {
+ipcMain.handle('zoomrec:recording-finish', async (_e, token, opts = {}) => {
   const f = recFiles.get(token)
   if (!f) return { ok: false, error: 'Recording session not found' }
   recFiles.delete(token)
@@ -461,7 +461,7 @@ ipcMain.handle('punchreel:recording-finish', async (_e, token, opts = {}) => {
   }
 })
 
-ipcMain.handle('punchreel:recording-cancel', (_e, token) => {
+ipcMain.handle('zoomrec:recording-cancel', (_e, token) => {
   const f = recFiles.get(token)
   if (!f) return true
   recFiles.delete(token)
@@ -470,7 +470,7 @@ ipcMain.handle('punchreel:recording-cancel', (_e, token) => {
   return true
 })
 
-ipcMain.handle('punchreel:save-recording', async (_e, { data, mime, duration, convertToMp4, codec, audioCodec, dir: customDir, prefix }) => {
+ipcMain.handle('zoomrec:save-recording', async (_e, { data, mime, duration, convertToMp4, codec, audioCodec, dir: customDir, prefix }) => {
   try {
     const { rawPath } = buildRawPath({ dir: customDir, prefix, mime })
     fs.writeFileSync(rawPath, Buffer.from(data))
@@ -480,24 +480,24 @@ ipcMain.handle('punchreel:save-recording', async (_e, { data, mime, duration, co
   }
 })
 
-ipcMain.handle('punchreel:select-display-source', (_e, sourceId) => {
+ipcMain.handle('zoomrec:select-display-source', (_e, sourceId) => {
   selectedDisplaySourceId = sourceId || null
   return true
 })
 
-ipcMain.handle('punchreel:reveal', (_e, filePath) => {
+ipcMain.handle('zoomrec:reveal', (_e, filePath) => {
   if (filePath && fs.existsSync(filePath)) shell.showItemInFolder(filePath)
   return true
 })
 
-ipcMain.handle('punchreel:open-file', (_e, filePath) => {
+ipcMain.handle('zoomrec:open-file', (_e, filePath) => {
   if (filePath && fs.existsSync(filePath)) shell.openPath(filePath)
   return true
 })
 
-ipcMain.handle('punchreel:get-videos-dir', () => path.join(app.getPath('videos'), 'PunchReel'))
+ipcMain.handle('zoomrec:get-videos-dir', () => path.join(app.getPath('videos'), 'ZoomRec'))
 
-ipcMain.handle('punchreel:choose-folder', async () => {
+ipcMain.handle('zoomrec:choose-folder', async () => {
   try {
     const res = await dialog.showOpenDialog(win || undefined, {
       title: 'Choose where recordings are saved',
@@ -523,20 +523,20 @@ function applyShortcuts(preset) {
   const registered = {}
   try {
     registered.toggle = !!globalShortcut.register(p.toggle, () => {
-      if (win && !win.isDestroyed()) win.webContents.send('punchreel:toggle-recording', 'toggle')
+      if (win && !win.isDestroyed()) win.webContents.send('zoomrec:toggle-recording', 'toggle')
     })
     registered.stop = !!globalShortcut.register(p.stop, () => {
-      if (win && !win.isDestroyed()) win.webContents.send('punchreel:toggle-recording', 'stop')
+      if (win && !win.isDestroyed()) win.webContents.send('zoomrec:toggle-recording', 'stop')
     })
   } catch { /* ignore */ }
   return { ok: true, preset: HOTKEY_PRESETS[preset] ? preset : 'default', ...registered }
 }
 
-ipcMain.handle('punchreel:set-shortcuts', (_e, preset) => applyShortcuts(preset))
+ipcMain.handle('zoomrec:set-shortcuts', (_e, preset) => applyShortcuts(preset))
 
-ipcMain.handle('punchreel:minimize', () => { if (win) win.minimize() })
-ipcMain.handle('punchreel:restore', () => { if (win) { win.restore(); win.show(); win.focus() } })
-ipcMain.handle('punchreel:quit', () => { app.quit() })
+ipcMain.handle('zoomrec:minimize', () => { if (win) win.minimize() })
+ipcMain.handle('zoomrec:restore', () => { if (win) { win.restore(); win.show(); win.focus() } })
+ipcMain.handle('zoomrec:quit', () => { app.quit() })
 
 // ---------- selftest cursor driver ----------
 function runSelftestCursorDrive() {
@@ -565,7 +565,7 @@ for ($i = 0; $i -lt 300; $i++) {
   Start-Sleep -Milliseconds 28
 }
 `
-  const p = path.join(os.tmpdir(), 'punchreel-selftest-cursor.ps1')
+  const p = path.join(os.tmpdir(), 'zoomrec-selftest-cursor.ps1')
   fs.writeFileSync(p, ps, 'utf8')
   return spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', p], { windowsHide: true, stdio: 'ignore' })
 }
@@ -632,7 +632,7 @@ app.on('window-all-closed', () => {
   app.quit()
 })
 
-ipcMain.on('punchreel:selftest-done', (_e, result) => {
+ipcMain.on('zoomrec:selftest-done', (_e, result) => {
   console.log('SELFTEST_RESULT ' + JSON.stringify(result))
   setTimeout(() => app.quit(), 400)
 })

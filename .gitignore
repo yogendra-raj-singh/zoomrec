@@ -18,7 +18,7 @@ Thumbs.db
 *.cer
 *.p12
 *.pvk
-.punchreel/
+.zoomrec/
 .env
 .env.*
 
