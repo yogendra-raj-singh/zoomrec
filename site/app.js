@@ -1,3 +1,21 @@
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle')
+const navLinks = document.getElementById('mainLinks')
+if (navToggle && navLinks) {
+  const setOpen = (open) => {
+    navLinks.classList.toggle('open', open)
+    navToggle.classList.toggle('open', open)
+    navToggle.setAttribute('aria-expanded', String(open))
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+  }
+  navToggle.addEventListener('click', () => setOpen(!navLinks.classList.contains('open')))
+  navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)))
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false) })
+  document.addEventListener('click', (e) => {
+    if (navLinks.classList.contains('open') && !e.target.closest('.nav-in')) setOpen(false)
+  })
+}
+
 // Screenshot gallery switcher
 const big = document.getElementById('galleryBig')
 document.querySelectorAll('.thumb').forEach((b) => {
